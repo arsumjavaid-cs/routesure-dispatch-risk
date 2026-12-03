@@ -21,3 +21,6 @@ models/*.joblib
 # Packaging
 *.egg-info/
 build/
+
+.agents/
+.claude/
