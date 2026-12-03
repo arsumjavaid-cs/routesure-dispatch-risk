@@ -17,3 +17,17 @@ Each major choice, the alternatives considered, and why.
 
 ## 5. Headline metric: precision of the daily top 15
 - **Why:** capacity is fixed at 15 interventions a day, so the question is how many of those 15 are real risks, not overall recall.
+
+## 6. Model: logistic regression
+- **Alternatives:** gradient-boosted trees.
+- **Why:** easy to explain (each feature has one weight), fast, and a strong baseline. Each prediction's reasons come directly from weight × value. Trees are the next experiment.
+
+## 7. History features use only resolved cases
+- **How:** `merge_asof` with `allow_exact_matches=False` picks running totals of cases closed strictly before the departure. Fewer than 20 past cases → treated as unknown.
+- **Why:** using outcomes not yet known at departure would leak the future.
+
+## 8. Depot scan timing instead of "missing scan" flags
+- **Why:** every parcel has SORTED and LOADED scans before departure, so a "missing scan" flag is always 0. The time between the last scan and departure does carry signal.
+
+## 9. Fixed tie-break for the supervisor rule
+- **Why:** the rule gives many promises the same score. Sorting by consignment ID before ranking makes the baseline repeatable.
