@@ -1,0 +1,47 @@
+feature,definition,source_tables,available,missing_value_rule
+departure_delay_min,Actual minus planned departure (min),dispatch_runs,at departure,none
+hours_to_deadline,Promise deadline minus departure (h),"consignments, dispatch_runs",at departure,none
+eta_buffer_min,Deadline minus (planned ETA + departure delay),"dispatch_stops, consignments, dispatch_runs",at departure,none
+booking_lead_hours,Departure minus booking time (h),consignments,at departure,none
+plan_lead_min,Departure minus plan creation (min),dispatch_runs,at departure,none
+loading_min,Departure minus loading start (min),dispatch_runs,at departure,none
+departure_hour,Hour of day the van left,dispatch_runs,at departure,none
+planned_stops,Stops on the route plan,dispatch_runs,plan,none
+planned_distance_km,Planned route km,dispatch_runs,plan,none
+stop_position_ratio,Stop number / total stops,"dispatch_stops, dispatch_runs",plan,none
+km_per_stop,Planned km / stops,dispatch_runs,plan,none
+minutes_per_stop,Planned minutes / stops,dispatch_runs,plan,none
+planned_service_minutes,Time allowed at stop,dispatch_stops,plan,none
+geo_quality_score,Address/geocode quality,dispatch_stops,pre-dispatch,none
+n_parcels,Physical parcels in the consignment,parcels,static,none
+total_weight_kg,Sum of parcel weights,parcels,static,blank weight counted as 0 + weight_missing flag
+total_volume_l,Sum of parcel volumes,parcels,static,none
+declared_value,Sum of declared value (INR),parcels,static,none
+load_ratio,Route weight / vehicle rated capacity,"parcels, vehicles",at departure,none
+vehicle_age_years,Vehicle age at departure,vehicles,static,none
+driver_tenure_years,Driver tenure at departure,drivers,static,none
+typical_access_score,Zone long-term access score,zones,static,none
+avg_road_distance_km,Zone distance from depot,zones,static,none
+forecast_rain_mm,Latest forecast rain issued <= departure,forecast_updates,as-of departure,train median
+forecast_traffic_index,Latest forecast traffic issued <= departure,forecast_updates,as-of departure,train median
+forecast_wind_kph,Latest forecast wind issued <= departure,forecast_updates,as-of departure,train median
+forecast_visibility_km,Latest forecast visibility issued <= departure,forecast_updates,as-of departure,train median
+sorted_to_departure_min,Departure minus last SORTED scan (min),scan_events (deduplicated),as-of departure,train median
+loaded_to_departure_min,Departure minus last LOADED scan (min),scan_events (deduplicated),as-of departure,train median
+days_since_service,Days since last completed maintenance,maintenance_events,as-of departure,train median
+driver_past_miss_rate,Driver miss rate on cases closed before departure,delivery_outcomes (history),as-of departure,train mean (if <20 cases)
+zone_past_miss_rate,Zone miss rate on cases closed before departure,delivery_outcomes (history),as-of departure,train mean (if <20 cases)
+contact_verified,1 if contact verified before departure,consignments,as-of departure,blank = 0
+has_instructions,1 if delivery instructions given,dispatch_stops,pre-dispatch,blank = 0
+any_fragile,1 if any parcel is fragile,parcels,static,none
+weight_missing,1 if any parcel weight is blank,parcels,static,none
+service_tier,Category: service_tier,various static tables,static/plan,blank -> 'Unknown'
+recipient_type,Category: recipient_type,various static tables,static/plan,blank -> 'Unknown'
+building_access_type,Category: building_access_type,various static tables,static/plan,blank -> 'Unknown'
+routing_strategy,Category: routing_strategy,various static tables,static/plan,blank -> 'Unknown'
+vehicle_type,Category: vehicle_type,various static tables,static/plan,blank -> 'Unknown'
+fuel_type,Category: fuel_type,various static tables,static/plan,blank -> 'Unknown'
+training_band,Category: training_band,various static tables,static/plan,blank -> 'Unknown'
+contract_type,Category: contract_type,various static tables,static/plan,blank -> 'Unknown'
+zone_type,Category: zone_type,various static tables,static/plan,blank -> 'Unknown'
+depot_id,Category: depot_id,various static tables,static/plan,blank -> 'Unknown'

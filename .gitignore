@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Data and generated artefacts (raw CSVs are not committed)
+data/raw/*.csv
+data/processed/
+models/*.joblib
+*.csv
+!reports/feature_dictionary.csv
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
