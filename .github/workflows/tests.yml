@@ -1,0 +1,26 @@
+# Runs the test suite on every push and pull request.
+# The raw data is not in the repository, so data-dependent tests are skipped here;
+# the leakage tests use small hand-made examples and always run.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install pandas numpy scikit-learn scipy joblib pytest
+          pip install -e .
+
+      - name: Run tests
+        run: pytest -v
