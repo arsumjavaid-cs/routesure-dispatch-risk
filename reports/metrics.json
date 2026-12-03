@@ -1,0 +1,43 @@
+{
+  "test_rows": 14923,
+  "test_days": 167,
+  "miss_rate": 0.2522,
+  "auc_model": 0.7471,
+  "auc_rule": 0.6354,
+  "top15_misses_per_day_model": 7.8,
+  "top15_misses_per_day_rule": 5.66,
+  "top15_precision_model": 0.5202,
+  "top15_precision_rule": 0.3776,
+  "value_by_success_rate": {
+    "0.5": {
+      "model_per_day": -435,
+      "rule_per_day": -809,
+      "model_minus_rule_per_year": 136547
+    },
+    "0.7": {
+      "model_per_day": 112,
+      "rule_per_day": -412,
+      "model_minus_rule_per_year": 191166
+    },
+    "1.0": {
+      "model_per_day": 931,
+      "rule_per_day": 183,
+      "model_minus_rule_per_year": 273094
+    }
+  },
+  "auc_by_tier": {
+    "Priority": 0.7198,
+    "Same-day": 0.7228,
+    "Standard": 0.7211
+  },
+  "auc_by_depot": {
+    "DP01": 0.7416,
+    "DP02": 0.7371,
+    "DP03": 0.7327,
+    "DP04": 0.762,
+    "DP05": 0.7452,
+    "DP06": 0.7673,
+    "DP07": 0.7649,
+    "DP08": 0.7266
+  }
+}
